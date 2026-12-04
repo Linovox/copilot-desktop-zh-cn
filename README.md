@@ -1,0 +1,77 @@
+# copilot-desktop-zh
+
+给 **GitHub Copilot 桌面版**（Tauri + WebView2）加中文界面。
+
+官方没有中文：界面文案编译在 `github.exe` 里，没有语言包、没有 i18n 接口、设置里也没有语言开关。
+本项目在 WebView2 里做运行时文本替换，**不修改应用本体**，升级不受影响（升级后可能需补词）。
+
+> 装完后点桌面上原来的 GitHub Copilot 图标，打开就是中文，没有多余图标，也没有命令行窗口。
+
+## 为什么不是插件
+
+Copilot 桌面版的插件体系（`plugins/`、`app-extensions/`、MCP、技能）只开放「智能体能力」——让 AI 能做什么，
+**没有任何接口可以改它自己的界面文案**。能在 UI 层插手的只有 WebView 的 DOM，所以只能是注入。
+
+## 安装
+
+前置：Windows + [GitHub Copilot 桌面版](https://github.com/features/ai/github-app) + [Node.js 18+](https://nodejs.org)
+
+```powershell
+# 在项目目录下
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+安装做的事：
+
+1. 备份并改写桌面 / 开始菜单的 `GitHub Copilot.lnk`，指向 `src\launch.ps1`（隐藏窗口运行，图标不变）
+2. 启动时给应用带上 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222 --lang=zh-CN`
+3. 等调试端口就绪后启动注入器
+
+卸载：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File uninstall.ps1
+```
+
+## 原理
+
+```
+快捷方式 → launch.ps1（隐藏）
+              ├─ 以 --remote-debugging-port=9222 启动 github.exe
+              └─ node src/inject.js
+                     └─ CDP 连接 http://tauri.localhost/
+                          ├─ Page.addScriptToEvaluateOnNewDocument  文档创建前注入
+                          └─ MutationObserver + requestAnimationFrame 按帧翻译新增节点
+```
+
+关键点：
+
+- **文档创建前注入**，首帧就是中文，不会先闪英文
+- 只翻译文本节点和 `placeholder / aria-label / title / alt`，跳过 `pre / code / textarea / contenteditable`
+- 单实例锁，重复点击不会叠进程；应用退出后注入器自动结束
+- `noTranslate` 白名单：配色方案名、模型名等专有名词永不翻译，避免中英混排
+
+## 词库
+
+`src/dictionary.json`
+
+| 字段 | 用途 |
+| --- | --- |
+| `texts` | 界面原样英文 → 中文（精确匹配） |
+| `attrs` | 属性文案 → 中文 |
+| `textPatterns` / `attrPatterns` | 动态文案，`[正则, 替换, 标志]`，支持 `$1` |
+| `wholeElements` | 由多个文本节点拼成的整块文案 |
+| `noTranslate` | 白名单，命中则永不翻译 |
+
+改完重启一次中文版生效。欢迎 PR 补词——只补界面文案，不要翻译配色名/模型名/仓库名。
+
+## 已知限制
+
+1. 非官方方案；Copilot 升级后文案可能变动，需要补词。
+2. 调试端口（9222）只监听 127.0.0.1，但本机其他程序理论上可连；介意可只用完即关。
+3. AI 回复、代码、仓库名、用户名不翻译（故意的）。
+4. 若从任务栏旧的固定项启动，可能绕过启动器；把固定项重新从桌面图标拖上去即可。
+
+## 许可
+
+MIT
