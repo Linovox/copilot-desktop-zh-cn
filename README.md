@@ -91,7 +91,7 @@ powershell -ExecutionPolicy Bypass -File uninstall.ps1
 4. 若从任务栏旧的固定项启动，可能绕过启动器；把固定项重新从桌面图标拖上去即可。
 5. Windows 系统托盘的原生右键菜单不属于 DOM，本项目不翻译。
 
-## Attribution & license
+---
 
 <sub>MIT License — see `LICENSE`. The translation dictionary is derived from
 `zhao818/copilot-desktop-zh` (MIT); the upstream copyright and permission notice is reproduced in
