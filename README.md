@@ -1,13 +1,29 @@
 # copilot-desktop-zh-cn
 
-给 **GitHub Copilot 桌面版**（Tauri + WebView2）加中文界面。
+## 给 GitHub Copilot 桌面版加中文界面
+
+### ✅ 支持 **GitHub Copilot 桌面版 v1.6.1**（当前最新版）
+
+### ✅ **无感启动**：点桌面上原来那个图标就是中文 —— 没有第二个图标，没有命令行黑窗
+
+### ✅ **首帧即中文**：页面出现时已是中文，不会先闪英文字幕
 
 <img src="docs/preview.png" width="760" alt="安装后的中文界面">
+
+---
 
 官方没有中文：界面文案编译在 `github.exe` 里，没有语言包、没有 i18n 接口、设置里也没有语言开关。
 本项目在 WebView2 里做运行时文本替换，**不修改应用本体**，升级不受影响（升级后可能需补词）。
 
-> 装完后点桌面上原来的 GitHub Copilot 图标，打开就是中文，没有多余图标，也没有命令行窗口。
+## 和另外两个汉化项目的区别
+
+| | 本项目 | zhao818/copilot-desktop-zh | zh-hant-tw（繁中） |
+| --- | --- | --- | --- |
+| 支持版本 | **v1.6.1（最新）** | v1.1.x | 1.1.23 |
+| 启动方式 | **点原图标**，无额外图标、无黑窗 | 双击 `.cmd`，窗口须常开 | 双击 `start-win.bat` |
+| 首次渲染 | **首帧即中文** | 先英文后替换 | 先英文后替换 |
+| 词库 | 1213 条正文 + 161 属性 + 54 规则 | 980+ 条 | 繁中用语 |
+| 专有名词 | 免翻名单，绝不中英混排 | — | — |
 
 ## 为什么不是插件
 
@@ -27,7 +43,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 1. 备份并改写桌面 / 开始菜单的 `GitHub Copilot.lnk`，指向 `src\launch.ps1`（隐藏窗口运行，图标不变）
 2. 启动时给应用带上 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222 --lang=zh-CN`
-3. 等调试端口就绪后启动注入器
+3. 等调试端口就绪后，以隐藏进程拉起注入器（不产生任何窗口）
 
 卸载：
 
@@ -40,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File uninstall.ps1
 ```
 快捷方式 → launch.ps1（隐藏）
               ├─ 以 --remote-debugging-port=9222 启动 github.exe
-              └─ node src/inject.js
+              └─ node src/inject.js（隐藏进程）
                      └─ CDP 连接 http://tauri.localhost/
                           ├─ Page.addScriptToEvaluateOnNewDocument  文档创建前注入
                           └─ MutationObserver + requestAnimationFrame 按帧翻译新增节点
@@ -73,7 +89,12 @@ powershell -ExecutionPolicy Bypass -File uninstall.ps1
 2. 调试端口（9222）只监听 127.0.0.1，但本机其他程序理论上可连；介意可只用完即关。
 3. AI 回复、代码、仓库名、用户名不翻译（故意的）。
 4. 若从任务栏旧的固定项启动，可能绕过启动器；把固定项重新从桌面图标拖上去即可。
+5. Windows 系统托盘的原生右键菜单不属于 DOM，本项目不翻译。
 
-## 许可
+## Attribution & license
 
-MIT
+<sub>MIT License — see `LICENSE`. The translation dictionary is derived from
+`zhao818/copilot-desktop-zh` (MIT); the upstream copyright and permission notice is reproduced in
+full in `NOTICE`, together with the list of changes made here. This is an unofficial community patch,
+not affiliated with, endorsed by, or supported by GitHub. It does not modify, re-sign, or redistribute the
+official application binary; interface text is replaced at runtime inside the app's own WebView.</sub>
