@@ -1,6 +1,8 @@
-# copilot-desktop-zh
+# copilot-desktop-zh-cn
 
 给 **GitHub Copilot 桌面版**（Tauri + WebView2）加中文界面。
+
+<img src="docs/preview.png" width="760" alt="安装后的中文界面">
 
 官方没有中文：界面文案编译在 `github.exe` 里，没有语言包、没有 i18n 接口、设置里也没有语言开关。
 本项目在 WebView2 里做运行时文本替换，**不修改应用本体**，升级不受影响（升级后可能需补词）。
