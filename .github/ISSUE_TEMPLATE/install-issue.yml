@@ -1,0 +1,51 @@
+name: 安装或启动问题
+description: 装不上、点图标没反应、界面还是英文、注入失败
+title: "[安装] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认两件事，能省很多时间：
+        1. `node -v` 有输出（需要 Node.js 18+）
+        2. `C:\Users\Public\copilot-zh\launch.log` 和 `inject.log` 里有内容
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: 具体现象
+      options:
+        - 运行 install.ps1 报错
+        - 点图标后 Copilot 没反应 / 窗口不出来
+        - Copilot 正常打开，但界面还是英文
+        - 界面是中文，但用一会儿又变回英文
+        - 出现多余的黑窗口或控制台
+        - 卸载后快捷方式坏了
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Copilot 版本
+      placeholder: v1.6.1
+
+  - type: input
+    id: node
+    attributes:
+      label: Node.js 版本
+      description: 命令行执行 `node -v` 的结果
+      placeholder: v22.23.4
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志内容
+      description: 粘贴 `launch.log` 与 `inject.log`（最后 20 行即可，注意删掉用户名等隐私信息）
+      render: text
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充
+      description: 你做了什么操作、是否重启过电脑

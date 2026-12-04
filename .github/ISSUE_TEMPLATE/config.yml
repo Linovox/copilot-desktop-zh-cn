@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看 README 的「已知限制」
+    url: https://github.com/Linovox/copilot-desktop-zh-cn#已知限制
+    about: 升级后失效、AI 回复不翻译、专有名词保持英文等，都是有意为之。

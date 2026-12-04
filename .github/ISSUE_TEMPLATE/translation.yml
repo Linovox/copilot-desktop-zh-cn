@@ -1,0 +1,48 @@
+name: 未翻译 / 翻译错误
+description: 某个界面还是英文、中英混排，或者中文翻得不对
+title: "[翻译] "
+labels: ["翻译"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。补词只需要往 `src/dictionary.json` 的 `texts` 里加一条 `原英文: 中文`，欢迎直接提 PR。
+
+  - type: input
+    id: location
+    attributes:
+      label: 出现位置
+      description: 哪个页面、哪一步操作后出现，例如「设置 → 无障碍 → 颜色滤镜」
+      placeholder: 设置 → 主题 → 配色方案
+    validations:
+      required: true
+
+  - type: input
+    id: original
+    attributes:
+      label: 界面上的原文（英文）
+      description: 请一字不差地抄下来，包括标点（中文全角逗号、省略号 … 都算）
+      placeholder: Use your graphics card to draw embedded terminals.
+    validations:
+      required: true
+
+  - type: input
+    id: expected
+    attributes:
+      label: 你希望译成什么
+      placeholder: 用显卡来渲染内嵌终端。
+
+  - type: input
+    id: version
+    attributes:
+      label: Copilot 版本
+      description: 设置 → 常规 页面底部，例如 v1.6.1
+      placeholder: v1.6.1
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图（可选）
+      description: 可以直接 Ctrl+V 粘贴图片进来
