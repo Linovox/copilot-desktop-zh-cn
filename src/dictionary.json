@@ -1212,7 +1212,45 @@
     "Personal": "个人",
     "Shared": "共享",
     "Dreaming": "畅想",
-    "Use your graphics card to draw embedded terminals. Turn it off if you see display problems. Changes apply immediately.": "用显卡来渲染内嵌终端。如果出现显示异常就关掉它，改动立即生效。"
+    "Use your graphics card to draw embedded terminals. Turn it off if you see display problems. Changes apply immediately.": "用显卡来渲染内嵌终端。如果出现显示异常就关掉它，改动立即生效。",
+    "Browse catalog": "浏览目录",
+    "Refresh catalog": "刷新目录",
+    "Add model by ID": "按 ID 添加模型",
+    "Search models…": "搜索模型…",
+    "Added": "已添加",
+    "No models configured": "尚未配置模型",
+    "Sync from the endpoint or add one by ID.": "从端点同步，或按 ID 添加。",
+    "Add Custom endpoint": "添加自定义接口",
+    "Custom endpoint": "自定义接口",
+    "Display name": "显示名称",
+    "Base URL": "基础 URL",
+    "Wire API": "接口协议",
+    "Leave blank if your endpoint doesn't require auth. Stored in your OS keychain.": "端点不需要鉴权时可留空。密钥保存在系统钥匙串中。",
+    "Custom headers (JSON) (optional)": "自定义请求头（JSON，可选）",
+    "Object of additional HTTP headers, e.g. {\"X-Org\": \"acme\"}.": "附加 HTTP 请求头对象，例如 {\"X-Org\": \"acme\"}。",
+    "Include the OpenAI-compatible root, e.g. \"https://api.openai.com/v1\" or \"https://api.together.xyz/v1\".": "填写兼容 OpenAI 的根地址，例如 \"https://api.openai.com/v1\" 或 \"https://api.together.xyz/v1\"。",
+    "Pick the wire format this endpoint speaks. Most OpenAI-compatible gateways are Chat Completions; OpenAI's own GPT-5 series uses Responses. Per-model overrides can refine this.": "选择该端点使用的协议。多数兼容 OpenAI 的网关使用 Chat Completions；OpenAI 自家的 GPT-5 系列使用 Responses。可按模型单独覆盖。",
+    "Any OpenAI-compatible HTTP endpoint (vLLM, OpenRouter, fine-tune, etc.).": "任意兼容 OpenAI 的 HTTP 端点（vLLM、OpenRouter、微调模型等）。",
+    "Run a model from the Azure ML registry on your own hardware with full acceleration.": "在本机硬件上以完整加速运行 Azure ML 注册表中的模型。",
+    "Hosted Claude models over the Messages API.": "通过 Messages API 调用托管的 Claude 模型。",
+    "Service deployments via your resource host, API version, and per-model deployment names.": "通过资源主机、API 版本和各模型部署名接入服务部署。",
+    "Local runtime with no API key, over an OpenAI-compatible endpoint.": "本地运行时，无需 API 密钥，走兼容 OpenAI 的端点。",
+    "OpenAI-compatible endpoints. Defaults to the Responses API for GPT-5.": "兼容 OpenAI 的端点。GPT-5 默认走 Responses API。",
+    "Local runtime with no API key, over the OpenAI-compatible /v1 endpoint.": "本地运行时，无需 API 密钥，走兼容 OpenAI 的 /v1 端点。",
+    "Ollama (local)": "Ollama（本地）",
+    "Hold Control + Space to dictate": "按住 Control + Space 开始语音输入",
+    "Delegate a task. Use / for commands, & for sessions, @ for files…": "委派任务。输入 / 使用命令，& 选择会话，@ 选择文件…",
+    "Delegate a task. Use / for commands, & sessions, @ files…": "委派任务。输入 / 使用命令，& 选择会话，@ 选择文件…",
+    "Repositories use the default account unless changed in repository settings.": "除非在仓库设置中更改，仓库均使用默认账户。",
+    "No .github/github-app.yml found. Add a config file or configure scripts in repository settings.": "未找到 .github/github-app.yml。请添加配置文件，或在仓库设置中配置脚本。",
+    "Configure in settings": "在设置中配置",
+    "Searched": "已搜索",
+    "Open canvas": "打开画布",
+    "Invoke canvas action": "调用画布操作",
+    "List canvas capabilities": "列出画布能力",
+    "Inspect workspace contents": "检查工作区内容",
+    "Edit index.html": "编辑 index.html",
+    "Create index.html": "创建 index.html"
   },
   "textPatterns": [
     [
@@ -1473,6 +1511,31 @@
     [
       "^(.+) effort level\\.$",
       "$1 推理强度。",
+      ""
+    ],
+    [
+      "^Models \\((\\d+)\\)$",
+      "模型（$1 个）",
+      ""
+    ],
+    [
+      "^Thought for (\\d+)s$",
+      "思考 $1 秒",
+      ""
+    ],
+    [
+      "^(\\d+) queries$",
+      "$1 条查询",
+      ""
+    ],
+    [
+      "^Inspect workspace contents and (\\d+) other tool calls$",
+      "检查工作区内容及其他 $1 个工具调用",
+      ""
+    ],
+    [
+      "^Provided by the GitHub account (.+) on github\\.com\\.$",
+      "由 GitHub 账号 $1 提供（github.com）",
       ""
     ]
   ],
@@ -1908,6 +1971,26 @@
     [
       "^Chat messages quota: (\\d+)% used, Ctrl \\+ Shift \\+ U$",
       "聊天消息配额：已用 $1%，Ctrl + Shift + U",
+      ""
+    ],
+    [
+      "^Edit (.+)$",
+      "编辑 $1",
+      ""
+    ],
+    [
+      "^Remove (.+)$",
+      "移除 $1",
+      ""
+    ],
+    [
+      "^Connected, (.+)$",
+      "已连接，$1",
+      ""
+    ],
+    [
+      "^(\\d+)% quota used$",
+      "已用配额 $1%",
       ""
     ]
   ],
